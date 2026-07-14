@@ -1,0 +1,480 @@
+/* ==========================================
+   1. GLOBAL & LUXURY ENGLISH DARK THEME
+   ========================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #23272a; /* Deep Slate Dark Grey (Not pure black) */
+    color: #f4f6f8; 
+}
+
+/* Header Section */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #1c1f22; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo { font-size: 26px; font-weight: 800; color: #ffffff; letter-spacing: 1px; }
+.logo span { color: #cbd5e1; } /* Silver Accent */
+nav a { margin-left: 25px; text-decoration: none; color: #94a3b8; font-weight: 600; transition: color 0.3s; }
+nav a:hover { color: #ffffff; }
+
+/* ==========================================
+  /* ==========================================
+ /* ==========================================
+   2. VIDEO HERO BANNER (TEXT SHIFTED DOWN FOR CLEAR FACE)
+   ========================================== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 75vh; 
+    display: flex;
+    /* 🔥 TEXT KO CENTER SE HATA KAR NEECHE SHIFT KIYA */
+    align-items: flex-end; 
+    justify-content: center;
+    overflow: hidden; 
+    background-color: #1c1f22;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center top; /* Face focus me rahega */
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    text-align: center;
+    color: #ffffff; 
+    padding: 15px 35px;
+    background: rgba(0, 0, 0, 0.6); /* Thoda aur dark transparent taaki text saaf padha jaye */
+    border-radius: 12px;
+    backdrop-filter: blur(5px); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* 🔥 FACE SE DOOR RAKHNE KE LIYE BOTTOM SE GAP DIYA */
+    margin-bottom: 40px; 
+    max-width: 90%;
+}
+
+.hero h1 { 
+    font-size: 38px; /* Size thoda chota kiya taaki screen zyada na ghere */
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    margin: 0 0 5px 0; 
+    font-weight: 800;
+}
+
+.hero p { 
+    font-size: 16px; 
+    margin: 0;
+    color: #cbd5e1;
+    letter-spacing: 1px;
+}
+/* ==========================================
+   3. PRODUCTS GRID & LARGE CARDS (FIXED)
+   ========================================== */
+.products { padding: 60px 6%; text-align: center; }
+.products h2 { color: #ffffff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; }
+
+.product-grid { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px; 
+    margin-top: 20px; 
+    align-items: start; /* FIXED: White space error solved */
+}
+
+/* Premium Card Layout */
+..product-card {
+    background: #2f3437;
+    padding: 0 0 25px 0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(255,255,255,0.05);
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* FIXED: Height matched perfectly to your full-body portrait photo */
+.product-card img { 
+    width: 100%; 
+    height: 520px; 
+    object-fit: cover; 
+    object-position: top center;
+    transition: transform 0.5s ease;
+    background-color: #1c1f22; 
+}
+
+.product-card:hover {
+    transform: translateY(-12px); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4); 
+    border-color: #ffffff; 
+}
+.product-card:hover img { transform: scale(1.04); }
+
+.product-card h3 { color: #ffffff; font-size: 19px; margin: 22px 15px 8px 15px; font-weight: 600; }
+.product-card .price { color: #cbd5e1; font-size: 21px; font-weight: 700; margin-bottom: 20px; } 
+
+/* Add To Cart Button */
+.product-card button { 
+    background: #ffffff; 
+    color: #23272a; 
+    border: none; 
+    padding: 14px 40px; 
+    cursor: pointer; 
+    border-radius: 30px; 
+    font-size: 14px;
+    font-weight: 700; 
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+.product-card button:hover { 
+    background: #cbd5e1; 
+    box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+}
+
+/* ==========================================
+   4. CHECKOUT & PAYMENT FORM
+   ========================================== */
+.checkout { 
+    padding: 50px 6%; 
+    background: #2f3437; 
+    margin: 40px 6% 60px 6%; 
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+}
+.checkout h2 { color: #ffffff; margin-bottom: 30px; }
+.checkout-container { display: flex; justify-content: space-between; gap: 60px; flex-wrap: wrap; }
+.order-summary, .payment-form { flex: 1; min-width: 320px; }
+
+.payment-form input[type="text"], 
+.payment-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background-color: #23272a;
+    border: 1px solid #454a4d;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.payment-form textarea { height: 100px; resize: vertical; }
+.payment-form label { font-weight: 600; color: #ffffff; display: inline-block; margin: 12px 0; cursor: pointer; }
+
+/* ==========================================
+   5. FIXED QR SCANNER BOX & IMAGE
+   ========================================== */
+.hidden { display: none; }
+
+#qr-container { 
+    background: #1c1f22; 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin-top: 20px; 
+    text-align: center; 
+    border: 1px dashed #cbd5e1; 
+}
+#qr-container p { color: #cbd5e1; font-size: 15px; margin-bottom: 15px; }
+
+/* FIXED: Scanner photo size perfectly locked inside the box */
+.qr-img { 
+    margin: 15px 0; 
+    border: 3px solid #23272a; 
+    border-radius: 12px; 
+    background: #ffffff; 
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    max-width: 240px; /* Lock standard size */
+    width: 100%;       
+    height: auto;      
+    display: inline-block; 
+}
+
+#qr-container label { display: block; color: #ffffff; font-size: 14px; margin-top: 15px; }
+
+#qr-container input[type="file"] {
+    background: #2f3437;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #454a4d;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+#qr-container input[type="file"]::-webkit-file-upload-button {
+    background: #ffffff;
+    color: #23272a;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+//* Final Place Order Button */
+.btn-order {
+    background: #ffffff;
+    color: #23272a;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+.btn-order:hover { background: #cbd5e1; }
+html {
+    scroll-behavior: smooth; /* Isse pure page par scrolling smooth ho jayegi */
+}
+/* ==========================================
+   6. PREMIUM ABOUT BRAND SECTION
+   ========================================== */
+.about-brand {
+    padding: 100px 8%;
+    background-color: #1c1f22; /* Header jaisa dark tone taaki content rich lage */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-container {
+    display: flex;
+    max-width: 1200px;
+    align-items: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+/* Left Content Area */
+.about-text {
+    flex: 1;
+    min-width: 320px;
+    text-align: left;
+}
+
+.about-text .sub-title {
+    color: #cbd5e1; /* Silver accent */
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: #94a3b8; /* Muted soft grey text */
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-text p strong {
+    color: #ffffff;
+}
+
+/* Features List Inside About */
+.brand-features {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.feat-item {
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feat-item span {
+    letter-spacing: 0.5px;
+}
+
+/* Right Side Image Box with Hover Effect */
+.about-image-box {
+    flex: 1;
+    min-width: 320px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 380px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s ease;
+}
+
+.about-image-box:hover .about-img {
+    transform: scale(1.02) translateY(-5px);
+}
+
+/* Float Card overlaying your image */
+.image-overlay-card {
+    position: absolute;
+    bottom: -20px;
+    left: 10%;
+    background: rgba(47, 52, 55, 0.85); /* Premium blurred dark glass */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.image-overlay-card h4 {
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.image-overlay-card p {
+    color: #cbd5e1;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 968px) {
+    .about-brand { padding: 60px 5%; }
+    .about-container { gap: 40px; text-align: center; }
+    .about-text { text-align: center; }
+    .brand-features { justify-content: center; }
+    .image-overlay-card { left: 50%; transform: translateX(-50%); width: 200px; text-align: center; }
+}
+/* ==========================================
+   7. PREMIUM TESTIMONIALS/REVIEWS SECTION
+   ========================================== */
+.reviews-brand {
+    padding: 80px 6%;
+    background-color: #23272a; /* Main body dark tone */
+    text-align: center;
+}
+
+.reviews-heading {
+    margin-bottom: 50px;
+}
+
+.reviews-heading .sub-title {
+    color: #cbd5e1;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.reviews-heading h2 {
+    font-size: 36px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Review Cards Grid Layout */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+/* Individual Glassmorphic Review Card */
+.review-card {
+    background: #2f3437; /* Card background match with product card */
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.review-card .stars {
+    color: #ffb703; /* Soft Premium Golden Stars */
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.review-card .review-text {
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    font-style: italic;
+}
+
+/* Client Details Footer Inside Card */
+.client-info h4 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0 0 4px 0;
+    font-weight: 600;
+}
+
+.client-info p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
